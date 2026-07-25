@@ -6,15 +6,17 @@ import react from 'eslint-plugin-react'
 import js from '@eslint/js'
 
 // ---------------------------------------------------------------------------
-// 前端浏览器环境全局变量
+// Browser + Node globals (no-undef whitelist)
 // ---------------------------------------------------------------------------
 
 const browserGlobals = {
-  // React JSX 运行�?
+  // React JSX runtime (React 17+)
   React: 'readonly',
   JSX: 'readonly',
+  // common globals (browser + Node)
   console: 'readonly',
   process: 'readonly',
+  // browser-only
   alert: 'readonly',
   Image: 'readonly',
   indexedDB: 'readonly',
@@ -58,15 +60,12 @@ const browserGlobals = {
 }
 
 // ---------------------------------------------------------------------------
-// 共享�?React Hooks 规则
+// React Hooks rules
 // ---------------------------------------------------------------------------
 
 const hooksRules = {
-  // �?禁止：if �?hook 前、hook �?if/循环/条件�?
-  'react-hooks/rules-of-hooks': 'error',
-  // ⚠️ 警告：useEffect 缺少依赖�?
-  'react-hooks/exhaustive-deps': 'warn',
-  // ⚠️ Fast Refresh 导出检�?
+  'react-hooks/rules-of-hooks': 'error',     // hook after early-return / inside condition
+  'react-hooks/exhaustive-deps': 'warn',     // missing useEffect deps
   'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
 }
 
@@ -77,22 +76,16 @@ const hooksPlugins = {
 }
 
 // ---------------------------------------------------------------------------
-// 所有文件通用的基础错误检测规�?
+// Base error-detection rules (all files)
 // ---------------------------------------------------------------------------
 
 const baseRules = {
-  // 禁止�?return 之后�?unreachable code
-  'no-unreachable': 'error',
-  // 禁止自我赋值（a = a�?
-  'no-self-assign': 'error',
-  // 禁止常量条件，循环条件除�?
+  'no-unreachable': 'error',                 // dead code after return/throw
+  'no-self-assign': 'error',                 // a = a
   'no-constant-condition': ['error', { checkLoops: false }],
-  // 禁止无意义表达式，允许短路求值和三元
   'no-unused-expressions': ['error', { allowShortCircuit: true, allowTernary: true }],
-  // 空语句块允许（空 catch 容错等）
-  'no-empty': 'off',
-  // 禁用 JS 原生 no-unused-vars，由 @typescript-eslint 版本接管（支�?varsIgnorePattern�?
-  'no-unused-vars': 'off',
+  'no-empty': 'off',                         // empty catch blocks are intentional
+  'no-unused-vars': 'off',                   // delegated to @typescript-eslint version
 }
 
 // ---------------------------------------------------------------------------
@@ -101,14 +94,13 @@ const baseRules = {
 
 /** @type {import('eslint').Linter.FlatConfig[]} */
 export default [
-  // �?全局忽略
+  // (1) Global ignores
   {
     ignores: [
       '**/dist/**',
       '**/node_modules/**',
       '**/public/**',
       '**/generated/**',
-      '手撕/**',
       'sandbox/**',
       'docs/**',
       '.agents/**',
@@ -118,14 +110,16 @@ export default [
       '*.config.js',
       '.prettierrc.js',
       '**/*.config.*',
+      // workspace extras (non-project dirs at root)
+      'LRU缓存/**',
+      '手撕/**',
     ],
   },
 
-  // �?ESLint 内置推荐
+  // (2) ESLint recommended (js.configs.recommended)
   js.configs.recommended,
 
-  // �?TS 文件（有 tsconfig �?�?apps/web/src/ / packages/�?
-  //    启用类型感知规则�?. / ?? 检测）
+  // (3) TS with tsconfig (apps/web/src/ + packages/) — type-aware rules enabled
   {
     files: ['apps/web/src/**/*.{ts,tsx}', 'packages/**/*.{ts,tsx}'],
     languageOptions: {
@@ -143,20 +137,18 @@ export default [
     rules: {
       ...hooksRules,
       ...baseRules,
-      '@typescript-eslint/no-unused-vars': ['warn',
-        {
-          argsIgnorePattern: '^_',
-          varsIgnorePattern: '^React', // React / ReactNode �?React 17+ JSX 下不必须导入
-        },
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^React' },
       ],
       '@typescript-eslint/no-explicit-any': 'off',
-      // 空值安全（需要类型信息，仅此 block 启用�?
-      '@typescript-eslint/prefer-optional-chain': 'warn',
-      '@typescript-eslint/prefer-nullish-coalescing': 'warn',
+      // null-safety (require type info — only this block)
+      '@typescript-eslint/prefer-optional-chain': 'warn',       // ?. instead of &&
+      '@typescript-eslint/prefer-nullish-coalescing': 'warn',   // ?? instead of ||
     },
   },
 
-  // �?TS 文件（无 tsconfig �?�?src/）�?仅基础规则 + hooks 检�?
+  // (4) TS without tsconfig (root src/) — base rules + hooks only
   {
     files: ['src/**/*.{ts,tsx}'],
     languageOptions: {
@@ -166,24 +158,22 @@ export default [
         ecmaVersion: 'latest',
         sourceType: 'module',
         ecmaFeatures: { jsx: true },
-        // 不启�?projectService，避�?"not found by the project service" 报错
+        // no projectService — avoids "not found by project service" for files outside tsconfig
       },
     },
     plugins: { ...hooksPlugins, '@typescript-eslint': tsplugin },
     rules: {
       ...hooksRules,
       ...baseRules,
-      '@typescript-eslint/no-unused-vars': ['warn',
-        {
-          argsIgnorePattern: '^_',
-          varsIgnorePattern: '^React',
-        },
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^React' },
       ],
       '@typescript-eslint/no-explicit-any': 'off',
     },
   },
 
-  // �?�?JS / JSX 文件
+  // (5) Plain JS / JSX
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: { globals: browserGlobals },
@@ -196,7 +186,7 @@ export default [
     },
   },
 
-  // �?Node 脚本（scripts/ �?ESM�?
+  // (6) Node scripts (scripts/ — ESM)
   {
     files: ['scripts/**/*.{mjs,cjs,js}'],
     languageOptions: {
