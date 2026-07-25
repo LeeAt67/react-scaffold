@@ -11,9 +11,23 @@
     "build": "npm run build -w apps/web",
     "typecheck": "npm run typecheck -w apps/web",
     "i18n:audit": "node scripts/scan-hardcoded-chinese.mjs",
-    "i18n:audit:strict": "node scripts/scan-hardcoded-chinese.mjs --strict"
+    "i18n:audit:strict": "node scripts/scan-hardcoded-chinese.mjs --strict",
+    "prettier": "prettier --check .",
+    "prettier:fix": "prettier --write .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "prettier --write"
+    ],
+    "*.{css,less,scss,json,md}": [
+      "prettier --write"
+    ]
   },
   "devDependencies": {
-    "glob": "^13.0.6"
+    "glob": "^13.0.6",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.9.6"
   }
 }
