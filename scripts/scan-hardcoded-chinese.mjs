@@ -20,9 +20,8 @@
  *   node scripts/scan-hardcoded-chinese.mjs --strict   # CI 模式：有缺失翻译时 exit 1
  */
 
-import { readFileSync, existsSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { resolve, relative, join, sep } from 'node:path'
-import { glob } from 'glob'
 import ts from 'typescript'
 
 // ---------------------------------------------------------------------------
@@ -53,8 +52,6 @@ const SRC_REL_PREFIXES = SRC_DIRS.map((d) => d + sep)
 // ---------------------------------------------------------------------------
 
 const hasChinese = (text) => CHINESE_RE.test(text)
-
-const toGlobPath = (p) => p.split(sep).join('/')
 
 const getRelPath = (filePath) => {
   for (const prefix of SRC_REL_PREFIXES) {
