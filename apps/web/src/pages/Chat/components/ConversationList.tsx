@@ -1,5 +1,6 @@
 import { forwardRef } from 'react'
 import { Trash2, MessageSquare } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '@yes/shared'
 import { observer } from 'mobx-react-lite'
 import { conversationStore } from '@/controller/instances'
@@ -15,6 +16,7 @@ export interface ConversationListProps {
  */
 const ConversationList = forwardRef<HTMLDivElement, ConversationListProps>(
   ({ className }, ref) => {
+    const { t } = useTranslation()
     const { list, activeId } = conversationStore
 
     return (
@@ -32,7 +34,7 @@ const ConversationList = forwardRef<HTMLDivElement, ConversationListProps>(
               )}
             >
               <MessageSquare className="h-3 w-3 shrink-0" />
-              <span className="truncate flex-1">{conv.title || '新对话'}</span>
+              <span className="truncate flex-1">{conv.title || t('conversation.default_title')}</span>
             </button>
             <button
               onClick={(e) => {
@@ -40,7 +42,7 @@ const ConversationList = forwardRef<HTMLDivElement, ConversationListProps>(
                 conversationStore.removeConversation(conv.id)
               }}
               className="absolute right-1 top-1/2 -translate-y-1/2 p-0.5 rounded text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-destructive hover:bg-destructive/10 transition-opacity"
-              title="删除对话"
+              title={t('conversation.delete')}
             >
               <Trash2 className="h-2.5 w-2.5" />
             </button>

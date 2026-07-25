@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { AudioLines, Plus } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { IconButton } from '@yes/ui'
 import { SendButton } from './SendButton'
 import { VoiceButton } from './VoiceButton'
@@ -44,11 +45,13 @@ const InputToolbar: React.FC<InputToolbarProps> = ({
   onAttach,
   onSettings,
 }) => {
+  const { t } = useTranslation()
+
   return (
     <div className="flex items-center justify-between px-2 py-1">
       {/* 左侧：Plus 附件按钮 + 模型选择 */}
       <div className="flex items-center gap-1">
-        <IconButton label="添加附件" onClick={onAttach}>
+        <IconButton label={t('attach.add')} onClick={onAttach}>
           <Plus className="h-4 w-4" />
         </IconButton>
         <ModelSelector value={model} options={models} onSelect={onModelSelect} />
@@ -56,7 +59,7 @@ const InputToolbar: React.FC<InputToolbarProps> = ({
 
       {/* 右侧：音频 + 语音 + 发送 */}
       <div className="flex items-center gap-1">
-        <IconButton label="音频可用" onClick={() => {}}>
+        <IconButton label={t('voice.audio_available')} onClick={() => {}}>
           <AudioLines className="h-4 w-4" />
         </IconButton>
         <VoiceButton recording={recording} onToggle={onVoiceToggle} />

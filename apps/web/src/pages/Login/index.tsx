@@ -1,5 +1,6 @@
 import { forwardRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { cn, createLogger, hashPassword } from '@yes/shared'
 import { FormTip } from '@yes/ui'
 import { api } from '@/service/api'
@@ -29,6 +30,7 @@ export interface LoginPageProps {
  */
 const LoginPage = forwardRef<HTMLDivElement, LoginPageProps>(
   ({ className, classNames }, ref) => {
+    const { t } = useTranslation()
     const navigate = useNavigate()
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
@@ -52,7 +54,7 @@ const LoginPage = forwardRef<HTMLDivElement, LoginPageProps>(
       setLoading(false)
 
       if (err) {
-        setError('用户名或密码错误')
+        setError(t('login.error.invalid_credentials'))
         logger.warn('Login failed:', err.status)
         return
       }
@@ -78,7 +80,7 @@ const LoginPage = forwardRef<HTMLDivElement, LoginPageProps>(
           )}
         >
           <h1 className="mb-6 text-center text-xl font-semibold tracking-tight">
-            登录 YES
+            {t('login.title')}
           </h1>
 
           {error && (
@@ -90,7 +92,7 @@ const LoginPage = forwardRef<HTMLDivElement, LoginPageProps>(
           <div className="space-y-4">
             <input
               type="text"
-              placeholder="用户名"
+              placeholder={t('login.username_placeholder')}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
@@ -102,7 +104,7 @@ const LoginPage = forwardRef<HTMLDivElement, LoginPageProps>(
             />
             <input
               type="password"
-              placeholder="密码"
+              placeholder={t('login.password_placeholder')}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
@@ -121,13 +123,13 @@ const LoginPage = forwardRef<HTMLDivElement, LoginPageProps>(
                 classNames?.button,
               )}
             >
-              {loading ? '登录中…' : '登录'}
+              {loading ? t('login.loading') : t('login.submit')}
             </button>
           </div>
 
           <FormTip
-            text="没有账号？"
-            linkText="注册一个"
+            text={t('login.no_account')}
+            linkText={t('login.go_register')}
             to="/register"
             className="mt-6"
             classNames={{ root: classNames?.tip }}

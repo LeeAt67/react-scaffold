@@ -1,0 +1,10 @@
+{
+  "login.title": "Login YES",
+  "login.username_placeholder": "Username",
+  "login.password_placeholder": "Password",
+  "login.loading": "Logging in…",
+  "login.submit": "Login",
+  "login.no_account": "Don't have an account?",
+  "login.go_register": "Sign up",
+  "login.error.invalid_credentials": "Invalid username or password"
+}

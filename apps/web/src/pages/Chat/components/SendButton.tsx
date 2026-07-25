@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { ArrowUp, Loader2, Square } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { Button } from '@yes/ui'
 
 /**
@@ -24,6 +25,8 @@ const SendButton: React.FC<SendButtonProps> = ({
   onSend,
   onStop,
 }) => {
+  const { t } = useTranslation()
+
   // 加载中显示停止按钮
   if (loading && onStop) {
     return (
@@ -31,8 +34,8 @@ const SendButton: React.FC<SendButtonProps> = ({
         variant="primaryCircle"
         size="iconMd"
         onClick={onStop}
-        aria-label="停止生成"
-        title="停止生成"
+        aria-label={t('chat.stop')}
+        title={t('chat.stop')}
       >
         <Square className="h-3.5 w-3.5" />
       </Button>
@@ -53,8 +56,8 @@ const SendButton: React.FC<SendButtonProps> = ({
       size="iconMd"
       onClick={onSend}
       disabled={!canSend || loading}
-      aria-label="发送"
-      title="发送 (Enter)"
+      aria-label={t('chat.send')}
+      title={t('chat.send_shortcut')}
     >
       {loading ? (
         <Loader2 className="h-4 w-4 animate-spin" />

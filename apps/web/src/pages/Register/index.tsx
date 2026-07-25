@@ -1,5 +1,6 @@
 import { forwardRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { cn, createLogger, hashPassword } from '@yes/shared'
 import { FormTip } from '@yes/ui'
 import { api } from '@/service/api'
@@ -27,6 +28,7 @@ export interface RegisterPageProps {
  */
 const RegisterPage = forwardRef<HTMLDivElement, RegisterPageProps>(
   ({ className, classNames }, ref) => {
+    const { t } = useTranslation()
     const navigate = useNavigate()
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
@@ -50,12 +52,12 @@ const RegisterPage = forwardRef<HTMLDivElement, RegisterPageProps>(
       setLoading(false)
 
       if (err) {
-        setError(err.body && err.body.includes('已存在') ? '用户名已存在' : '注册失败，请重试')
+        setError(err.body && err.body.includes('已存在') ? t('register.error.username_exists') : t('register.error.generic'))
         logger.warn('Register failed:', err.status)
         return
       }
 
-      setSuccess('注册成功！即将跳转登录页...')
+      setSuccess(t('register.success'))
       logger.info('Register success:', username)
       setTimeout(() => navigate('/login'), 1500)
     }
@@ -76,7 +78,7 @@ const RegisterPage = forwardRef<HTMLDivElement, RegisterPageProps>(
           )}
         >
           <h1 className="mb-6 text-center text-xl font-semibold tracking-tight">
-            注册 YES
+            {t('register.title')}
           </h1>
 
           {error && (
@@ -94,7 +96,7 @@ const RegisterPage = forwardRef<HTMLDivElement, RegisterPageProps>(
           <div className="space-y-4">
             <input
               type="text"
-              placeholder="用户名"
+              placeholder={t('register.username_placeholder')}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleRegister()}
@@ -106,7 +108,7 @@ const RegisterPage = forwardRef<HTMLDivElement, RegisterPageProps>(
             />
             <input
               type="password"
-              placeholder="密码"
+              placeholder={t('register.password_placeholder')}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleRegister()}
@@ -125,13 +127,13 @@ const RegisterPage = forwardRef<HTMLDivElement, RegisterPageProps>(
                 classNames?.button,
               )}
             >
-              {loading ? '注册中…' : '注册'}
+              {loading ? t('register.loading') : t('register.submit')}
             </button>
           </div>
 
           <FormTip
-            text="已有账号？"
-            linkText="去登录"
+            text={t('register.has_account')}
+            linkText={t('register.go_login')}
             to="/login"
             className="mt-6"
             classNames={{ root: classNames?.tip }}

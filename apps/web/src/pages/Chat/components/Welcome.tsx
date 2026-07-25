@@ -1,4 +1,5 @@
-import { forwardRef } from 'react'
+import { forwardRef, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '@yes/shared'
 
 interface WelcomeClassNames {
@@ -16,8 +17,14 @@ export interface WelcomeProps {
  */
 const Welcome = forwardRef<HTMLDivElement, WelcomeProps>(
   ({ className, classNames }, ref) => {
-    const hour = new Date().getHours()
-    const greeting = hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好'
+    const { t } = useTranslation()
+
+    const greeting = useMemo(() => {
+      const hour = new Date().getHours()
+      if (hour < 12) return t('welcome.morning')
+      if (hour < 18) return t('welcome.afternoon')
+      return t('welcome.evening')
+    }, [t])
 
     return (
       <div
@@ -25,7 +32,7 @@ const Welcome = forwardRef<HTMLDivElement, WelcomeProps>(
         className={cn('mb-8 text-center', classNames?.root, className)}
       >
         <h1 className={cn('text-2xl font-semibold tracking-tight', classNames?.heading)}>
-          {greeting}，今天想做什么？
+          {t('welcome.greeting', { greeting })}
         </h1>
       </div>
     )

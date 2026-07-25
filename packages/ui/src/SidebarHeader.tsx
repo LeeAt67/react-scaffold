@@ -17,6 +17,12 @@ export interface SidebarHeaderProps {
   logoText?: string
   /** 标题文字 */
   title?: string
+  /** 展开侧栏按钮的 aria-label */
+  expandLabel?: string
+  /** 收起侧栏按钮的 aria-label */
+  collapseLabel?: string
+  /** 关闭菜单按钮的 aria-label */
+  closeLabel?: string
   /** 展开模式（显示标题 + 操作按钮） */
   expanded?: boolean
   /** PC 端展开/收起切换回调 */
@@ -36,7 +42,7 @@ export interface SidebarHeaderProps {
  */
 const SidebarHeader = forwardRef<HTMLDivElement, SidebarHeaderProps>(
   (
-    { logoText = 'R', title = 'YES', expanded = false, onToggle, onClose, className, classNames },
+    { logoText = 'R', title = 'YES', expandLabel = '展开侧栏', collapseLabel = '收起侧栏', closeLabel = '关闭菜单', expanded = false, onToggle, onClose, className, classNames },
     ref,
   ) => {
     // PC 折叠状态：仅显示切换图标居中
@@ -56,7 +62,7 @@ const SidebarHeader = forwardRef<HTMLDivElement, SidebarHeaderProps>(
               'rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors',
               classNames?.toggleBtn,
             )}
-            title="展开侧栏"
+            title={expandLabel}
           >
             <SidebarToggleIcon className="h-[1.125rem] w-[1.125rem]" />
           </button>
@@ -96,7 +102,7 @@ const SidebarHeader = forwardRef<HTMLDivElement, SidebarHeaderProps>(
               '-mr-1 rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors',
               classNames?.toggleBtn,
             )}
-            title="收起侧栏"
+            title={collapseLabel}
           >
             <SidebarToggleIcon className="h-[1.125rem] w-[1.125rem]" />
           </button>
@@ -109,7 +115,7 @@ const SidebarHeader = forwardRef<HTMLDivElement, SidebarHeaderProps>(
               '-mr-1 rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors',
               classNames?.closeBtn,
             )}
-            title="关闭菜单"
+            title={closeLabel}
           >
             <X className="h-4 w-4" />
           </button>

@@ -2,6 +2,7 @@ import 'katex/dist/katex.min.css'
 import './index.css'
 
 import { Component, memo, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkHtml from 'remark-html'
@@ -89,6 +90,8 @@ const getContentKey = (text: string) => `${text.length}:${text.slice(0, 128)}`
  * 思考面板组件
  */
 const ThinkPanel = ({ block }: { block: ThinkBlock }) => {
+  const { t } = useTranslation()
+
   return (
     <div className="mb-2">
       {!block.done ? (
@@ -96,7 +99,7 @@ const ThinkPanel = ({ block }: { block: ThinkBlock }) => {
         <div>
           <div className={cn('flex items-center gap-2 text-sm select-none mb-2', 'think-panel-shimmer')}>
             <Loader2 className="h-4 w-4 animate-spin" />
-            <span>思考中...</span>
+            <span>{t('markdown.thinking')}</span>
           </div>
           <blockquote
             className="border-l-2 border-gray-300 pl-4 my-1 text-sm font-normal not-italic whitespace-pre-wrap text-[#61666B] dark:text-gray-400 dark:border-gray-600"
@@ -109,7 +112,7 @@ const ThinkPanel = ({ block }: { block: ThinkBlock }) => {
         <details className="group">
           <summary className="flex cursor-pointer items-center gap-2 text-sm text-gray-500 select-none dark:text-gray-400">
             <Brain className="h-4 w-4 shrink-0" />
-            <span>思考完成</span>
+            <span>{t('markdown.thinking_done')}</span>
           </summary>
           <blockquote
             className="border-l-2 border-gray-300 pl-4 mt-2 mb-1 text-sm font-normal not-italic whitespace-pre-wrap text-[#61666B] dark:text-gray-400 dark:border-gray-600"

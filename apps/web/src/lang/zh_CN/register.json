@@ -1,0 +1,12 @@
+{
+  "register.title": "注册 YES",
+  "register.username_placeholder": "用户名",
+  "register.password_placeholder": "密码",
+  "register.loading": "注册中…",
+  "register.submit": "注册",
+  "register.has_account": "已有账号？",
+  "register.go_login": "去登录",
+  "register.success": "注册成功！即将跳转登录页...",
+  "register.error.username_exists": "用户名已存在",
+  "register.error.generic": "注册失败，请重试"
+}

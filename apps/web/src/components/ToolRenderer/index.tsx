@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Search, ChevronDown, ChevronRight, AlertCircle, CheckCircle, Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '@yes/shared'
 import { getToolConfig } from '@/service/tools/configs'
 import type { ToolCallState, ToolDisplayConfig } from '@/service/tools/types'
@@ -30,6 +31,7 @@ const ToolRenderer: React.FC<ToolRendererProps> = ({
   onOpenSearch,
   className,
 }) => {
+  const { t } = useTranslation()
   const config: ToolDisplayConfig = getToolConfig(state.toolName)
   const { status, input } = state
 
@@ -65,7 +67,7 @@ const ToolRenderer: React.FC<ToolRendererProps> = ({
 
     // collapsible
     const title = typeof inputCfg.title === 'function' ? inputCfg.title(input) : inputCfg.title
-    return <CollapsibleSection title={title ?? '参数'} contentType={inputCfg.contentType} data={input} defaultOpen={inputCfg.defaultOpen} />
+    return <CollapsibleSection title={title ?? t('tool_renderer.params')} contentType={inputCfg.contentType} data={input} defaultOpen={inputCfg.defaultOpen} />
   }
 
   // ── 渲染结果栏 ──
@@ -96,7 +98,7 @@ const ToolRenderer: React.FC<ToolRendererProps> = ({
     }
 
     // collapsible
-    const title = typeof resultCfg.title === 'function' ? resultCfg.title(data) : resultCfg.title ?? '结果'
+    const title = typeof resultCfg.title === 'function' ? resultCfg.title(data) : resultCfg.title ?? t('tool_renderer.result')
     return <CollapsibleSection title={title} contentType={resultCfg.contentType} data={data} defaultOpen={resultCfg.defaultOpen} />
   }
 
@@ -150,6 +152,8 @@ const SearchResultsDisplay: React.FC<{
   results: WebSearchResult[]
   onOpen?: () => void
 }> = ({ results, onOpen }) => {
+  const { t } = useTranslation()
+
   if (results.length === 0) return null
 
   return (
@@ -159,7 +163,7 @@ const SearchResultsDisplay: React.FC<{
       className="mb-1 flex w-full items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
     >
       <Search className="h-3.5 w-3.5" />
-      <span>找到 {results.length} 条搜索结果</span>
+      <span>{t('chat.search_results_count', { n: results.length })}</span>
       <ChevronRight className="ml-auto h-3.5 w-3.5" />
     </button>
   )

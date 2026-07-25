@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useTranslation } from 'react-i18next'
 import { cn, createLogger } from '@yes/shared'
 import { PromptTextarea } from './PromptTextarea'
 import { InputToolbar } from './InputToolbar'
@@ -46,7 +47,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
   value,
   onValueChange,
   onSend,
-  placeholder = '输入您的问题，Enter 发送，Shift+Enter 换行',
+  placeholder,// 由父组件传入已翻译文案
   loading = false,
   maxLength = 4000,
   model = 'deepseek-chat',

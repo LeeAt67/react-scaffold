@@ -1,0 +1,12 @@
+{
+  "register.title": "Register YES",
+  "register.username_placeholder": "Username",
+  "register.password_placeholder": "Password",
+  "register.loading": "Registering…",
+  "register.submit": "Register",
+  "register.has_account": "Already have an account?",
+  "register.go_login": "Login",
+  "register.success": "Registration successful! Redirecting to login...",
+  "register.error.username_exists": "Username already exists",
+  "register.error.generic": "Registration failed, please try again"
+}

@@ -1,5 +1,6 @@
 import React, { forwardRef, useState, useEffect, useRef, useCallback } from 'react'
 import { runInAction } from 'mobx'
+import { useTranslation } from 'react-i18next'
 import { cn, createLogger } from '@yes/shared'
 import { observer } from 'mobx-react-lite'
 import { Search, ChevronRight } from 'lucide-react'
@@ -38,6 +39,7 @@ export interface ChatPageProps {
  */
 const ChatPage = forwardRef<HTMLDivElement, ChatPageProps>(
   ({ className, classNames }, ref) => {
+    const { t } = useTranslation()
     const [inputValue, setInputValue] = useState(() => localStorage.getItem(DRAFT_KEY) ?? '')
     const [model, setModel] = useState('deepseek-v4-pro')
     const [models, setModels] = useState<string[]>(DEFAULT_MODELS)
@@ -234,7 +236,7 @@ const ChatPage = forwardRef<HTMLDivElement, ChatPageProps>(
           if (result) {
             mediaStore.updateItem(id, { url: result.url })
           } else {
-            mediaStore.updateItem(id, { errorMessage: '上传失败' })
+            mediaStore.updateItem(id, { errorMessage: t('upload.error') })
           }
         })
       }
@@ -302,7 +304,7 @@ const ChatPage = forwardRef<HTMLDivElement, ChatPageProps>(
                               blockMode
                             />
                           ) : streaming && !hasToolActivity ? (
-                            <span className="italic text-muted-foreground">思考中…</span>
+                            <span className="italic text-muted-foreground">{t('chat.thinking')}</span>
                           ) : null}
                         </div>
                       </div>
@@ -317,7 +319,7 @@ const ChatPage = forwardRef<HTMLDivElement, ChatPageProps>(
                           className="flex items-center gap-1.5 rounded-lg bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         >
                           <Search className="h-3 w-3" />
-                          <span>找到 {webSearchResults.length} 条搜索结果</span>
+                          <span>{t('chat.search_results_count', { n: webSearchResults.length })}</span>
                           <ChevronRight className="ml-0.5 h-3 w-3" />
                         </button>
                       </div>
@@ -359,7 +361,7 @@ const ChatPage = forwardRef<HTMLDivElement, ChatPageProps>(
               onSend={handleSend}
               onStop={handleStop}
               loading={streaming}
-              placeholder="输入您的问题，Enter 发送，Shift+Enter 换行"
+              placeholder={t('chat.input_placeholder')}
               model={model}
               models={models}
               onModelSelect={setModel}

@@ -1,0 +1,22 @@
+{
+  "chat.thinking": "Thinking…",
+  "chat.input_placeholder": "Type your question, Enter to send, Shift+Enter for new line",
+  "chat.send": "Send",
+  "chat.send_shortcut": "Send (Enter)",
+  "chat.stop": "Stop generating",
+  "chat.search_results_count": "{n} search results found",
+  "welcome.morning": "Good morning",
+  "welcome.afternoon": "Good afternoon",
+  "welcome.evening": "Good evening",
+  "welcome.greeting": "{greeting}, what would you like to do today?",
+  "search.results_title": "Search Results ({n})",
+  "search.no_title": "Untitled",
+  "markdown.thinking": "Thinking...",
+  "markdown.thinking_done": "Thinking complete",
+  "code_block.copy": "Copy",
+  "code_block.copied": "Copied!",
+  "code_block.code_tab": "Code",
+  "code_block.preview_tab": "Preview",
+  "conversation.default_title": "New conversation",
+  "conversation.delete": "Delete conversation"
+}

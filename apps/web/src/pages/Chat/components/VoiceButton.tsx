@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Mic, MicOff } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { IconButton } from '@yes/ui'
 
 /**
@@ -21,9 +22,11 @@ const VoiceButton: React.FC<VoiceButtonProps> = ({
   onToggle,
   disabled = false,
 }) => {
+  const { t } = useTranslation()
+
   return (
     <IconButton
-      label={recording ? '停止录音' : '开始录音'}
+      label={recording ? t('voice.stop') : t('voice.start')}
       onClick={onToggle}
       disabled={disabled}
     >

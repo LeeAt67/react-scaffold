@@ -25,6 +25,12 @@ export interface SidebarProps {
   footer?: ReactNode
   /** 导航区域下方插槽（如会话列表，传入 SidebarNav 的 children） */
   navChildren?: ReactNode
+  /** 展开侧栏按钮 aria-label */
+  expandLabel?: string
+  /** 收起侧栏按钮 aria-label */
+  collapseLabel?: string
+  /** 关闭菜单按钮 aria-label */
+  closeLabel?: string
   className?: string
   classNames?: SidebarClassNames
 }
@@ -37,7 +43,7 @@ export interface SidebarProps {
  */
 const Sidebar = forwardRef<HTMLElement, SidebarProps>(
   (
-    { open = true, collapsed = false, isMobile = false, onToggle, onClose, onNavClick, footer, navChildren, className, classNames },
+    { open = true, collapsed = false, isMobile = false, onToggle, onClose, onNavClick, footer, navChildren, expandLabel, collapseLabel, closeLabel, className, classNames },
     ref,
   ) => {
     /** 侧栏内容展开模式（移动端始终展开，PC 端跟折叠状态走） */
@@ -56,6 +62,9 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
           expanded={expanded}
           onToggle={!isMobile ? onToggle : undefined}
           onClose={isMobile ? onClose : undefined}
+          expandLabel={expandLabel}
+          collapseLabel={collapseLabel}
+          closeLabel={closeLabel}
         />
         <SidebarNav
           collapsed={!expanded}

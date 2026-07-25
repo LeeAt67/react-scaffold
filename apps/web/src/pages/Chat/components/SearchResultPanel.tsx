@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { X, ExternalLink } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '@yes/shared'
 import type { WebSearchResult } from '@/service/chat'
 
@@ -24,6 +25,7 @@ const SearchResultPanel: React.FC<SearchResultPanelProps> = ({
   onClose,
   className,
 }) => {
+  const { t } = useTranslation()
   const panelRef = React.useRef<HTMLDivElement>(null)
 
   // 点击外部关闭
@@ -61,7 +63,7 @@ const SearchResultPanel: React.FC<SearchResultPanelProps> = ({
       {/* 标题栏 */}
       <div className="flex items-center justify-between border-b px-4 py-3">
         <h3 className="text-sm font-semibold text-foreground">
-          搜索结果（{results.length}）
+          {t('search.results_title', { n: results.length })}
         </h3>
         <button
           type="button"
@@ -83,7 +85,7 @@ const SearchResultPanel: React.FC<SearchResultPanelProps> = ({
                 className="block w-full rounded-lg border p-2.5 text-left transition-colors hover:bg-muted/50"
               >
                 <h4 className="truncate text-xs font-medium text-foreground">
-                  {result.name || '无标题'}
+                  {result.name || t('search.no_title')}
                 </h4>
                 {result.snippet && (
                   <p className="mt-0.5 line-clamp-2 text-[11px] text-muted-foreground">

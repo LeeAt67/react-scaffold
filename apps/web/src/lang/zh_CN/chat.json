@@ -1,0 +1,22 @@
+{
+  "chat.thinking": "思考中…",
+  "chat.input_placeholder": "输入您的问题，Enter 发送，Shift+Enter 换行",
+  "chat.send": "发送",
+  "chat.send_shortcut": "发送 (Enter)",
+  "chat.stop": "停止生成",
+  "chat.search_results_count": "找到 {n} 条搜索结果",
+  "welcome.morning": "早上好",
+  "welcome.afternoon": "下午好",
+  "welcome.evening": "晚上好",
+  "welcome.greeting": "{greeting}，今天想做什么？",
+  "search.results_title": "搜索结果（{n}）",
+  "search.no_title": "无标题",
+  "markdown.thinking": "思考中...",
+  "markdown.thinking_done": "思考完成",
+  "code_block.copy": "复制",
+  "code_block.copied": "已复制",
+  "code_block.code_tab": "代码",
+  "code_block.preview_tab": "预览",
+  "conversation.default_title": "新对话",
+  "conversation.delete": "删除对话"
+}

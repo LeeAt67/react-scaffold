@@ -1,4 +1,5 @@
 import { Component, Suspense, lazy, useState, useCallback, Fragment, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import DOMPurify from 'dompurify'
 import { createLogger } from '@yes/shared'
 
@@ -86,14 +87,15 @@ const PlainLines = ({
  * 可视区优先：仅代码块进入视口（含 300px 提前量）才触发 shiki 高亮。
  */
 const CodeBlock = ({ code, language, isTyping = false }: CodeBlockProps) => {
-  const [copyLabel, setCopyLabel] = useState('复制')
+  const { t } = useTranslation()
+  const [copyLabel, setCopyLabel] = useState<string>(t('code_block.copy'))
   const isHtml = language === 'html'
 
   const handleCopy = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(code)
-      setCopyLabel('已复制')
-      setTimeout(() => setCopyLabel('复制'), 2000)
+      setCopyLabel(t('code_block.copied'))
+      setTimeout(() => setCopyLabel(t('code_block.copy')), 2000)
     } catch (err) {
       logger.error('复制代码失败:', err)
     }
@@ -148,13 +150,13 @@ const CodeBlock = ({ code, language, isTyping = false }: CodeBlockProps) => {
                   onClick={() => setHtmlView('code')}
                   className={`px-2 py-0.5 ${htmlView === 'code' ? 'bg-background text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
                 >
-                  代码
+                  {t('code_block.code_tab')}
                 </button>
                 <button
                   onClick={() => setHtmlView('preview')}
                   className={`px-2 py-0.5 ${htmlView === 'preview' ? 'bg-background text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
                 >
-                  预览
+                  {t('code_block.preview_tab')}
                 </button>
               </div>
             )}

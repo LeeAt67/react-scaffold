@@ -1,51 +1,108 @@
-import zhCN from './zh-CN.json'
-import enUS from './en-US.json'
+import i18next from 'i18next'
+import ICU from 'i18next-icu'
+import { initReactI18next } from 'react-i18next'
+import EN_US from './en_US'
+import ZH_CN from './zh_CN'
 
-/** 国际化资源映射 */
-const resources: Record<string, Record<string, unknown>> = {
-  'zh-CN': zhCN,
-  'en-US': enUS,
-}
+// ---------------------------------------------------------------------------
+// 资源注册
+// ---------------------------------------------------------------------------
 
-let currentLang = 'zh-CN'
+/** 翻译资源映射（i18next 格式） */
+export const resources = {
+  'zh-CN': { translation: ZH_CN },
+  'en-US': { translation: EN_US },
+} as const
+
+/** 支持的语言列表 */
+export const SUPPORTED_LANGUAGES = ['zh-CN', 'en-US'] as const
+
+/** 支持的语言类型 */
+export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]
+
+/** 默认语言 */
+export const DEFAULT_LANGUAGE: SupportedLanguage = 'zh-CN'
+
+/** localStorage 中存储语言偏好的 key */
+const STORAGE_KEY = 'yes:i18n:locale'
+
+// ---------------------------------------------------------------------------
+// 初始化
+// ---------------------------------------------------------------------------
 
 /**
- * 设置当前语言。
- *
- * @param lang - 语言代码
+ * 从 localStorage 读取用户语言偏好。
+ * 未存储或值非法时回退默认语言。
  */
-export const setLanguage = (lang: string) => {
-  if (resources[lang]) currentLang = lang
+const loadLocale = (): SupportedLanguage => {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    if (stored && SUPPORTED_LANGUAGES.includes(stored as SupportedLanguage)) {
+      return stored as SupportedLanguage
+    }
+  } catch {
+    // localStorage 不可用
+  }
+  return DEFAULT_LANGUAGE
 }
 
 /**
- * 获取国际化文案。
+ * 初始化 i18next。
  *
- * @param key - 点号分隔的 key，如 `'auth.status.not_logged_in'`
- * @param vars - 变量插值，用单花括号 `{var}`
+ * 必须在 React 渲染前调用一次。
+ * 加载 ICU 插件（支持复数/选择）、React 绑定。
+ */
+export const initI18n = (): void => {
+  const locale = loadLocale()
+
+  i18next
+    .use(ICU)
+    .use(initReactI18next)
+    .init({
+      resources: resources as Record<string, { translation: Record<string, string> }>,
+      lng: locale,
+      fallbackLng: DEFAULT_LANGUAGE,
+      interpolation: {
+        escapeValue: false, // React 已处理 XSS
+      },
+    })
+
+  // 同步 DOM lang 属性（CSS 可通过 :lang() 适配）
+  document.documentElement.lang = locale
+}
+
+// ---------------------------------------------------------------------------
+// 语言切换
+// ---------------------------------------------------------------------------
+
+/**
+ * 切换当前语言并持久化。
+ *
+ * @param lang - 目标语言代码
+ */
+export const setLanguage = (lang: SupportedLanguage): void => {
+  i18next.changeLanguage(lang)
+  document.documentElement.lang = lang
+  try {
+    localStorage.setItem(STORAGE_KEY, lang)
+  } catch {
+    // localStorage 不可用
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 非组件环境翻译（服务/工具函数中直接使用）
+// ---------------------------------------------------------------------------
+
+/**
+ * 在非组件环境中获取翻译文案。
+ *
+ * 注意：此函数不是响应式的，组件内请使用 `useTranslation()` hook。
+ *
+ * @param key - 点号分隔的翻译 key，如 `'auth.status.not_logged_in'`
+ * @param vars - ICU 变量插值映射
  * @returns 翻译后的文案
- *
- * @example t('common.ok') // '确定'
- * @example t('auth.status.not_logged_in') // '未登录'
  */
 export const t = (key: string, vars?: Record<string, string | number>): string => {
-  const keys = key.split('.')
-  let result: unknown = resources[currentLang]
-
-  for (const k of keys) {
-    if (result && typeof result === 'object' && k in result) {
-      result = (result as Record<string, unknown>)[k]
-    } else {
-      return key // 回退显示 key 本身
-    }
-  }
-
-  if (typeof result !== 'string') return key
-
-  // 单花括号插值
-  if (vars) {
-    return result.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? `{${name}}`))
-  }
-
-  return result
+  return i18next.t(key, vars)
 }

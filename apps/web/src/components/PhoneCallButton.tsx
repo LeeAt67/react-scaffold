@@ -1,5 +1,6 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Phone } from 'lucide-react'
 import { cn } from '@yes/shared'
 
@@ -13,6 +14,7 @@ export interface PhoneCallButtonProps {
 }
 
 const PhoneCallButton: React.FC<PhoneCallButtonProps> = ({ className }) => {
+  const { t } = useTranslation()
   const navigate = useNavigate()
 
   const handleClick = () => {
@@ -27,7 +29,7 @@ const PhoneCallButton: React.FC<PhoneCallButtonProps> = ({ className }) => {
         'hover:bg-accent hover:text-foreground',
         className,
       )}
-      title="语音通话"
+      title={t('call.voice_call')}
     >
       <Phone className="h-5 w-5" />
     </button>

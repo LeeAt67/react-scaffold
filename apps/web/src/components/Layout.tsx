@@ -1,5 +1,6 @@
 import { forwardRef } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { LogOut, Plus } from 'lucide-react'
 import { cn } from '@yes/shared'
 import { globalStore, authStore, conversationStore } from '@/controller/instances'
@@ -26,6 +27,7 @@ export interface LayoutProps {
  */
 const Layout = forwardRef<HTMLDivElement, LayoutProps>(
   ({ className, classNames }, ref) => {
+    const { t } = useTranslation()
     const navigate = useNavigate()
     const { sidebarCollapsed, toggleSidebar, closeSidebar, isMobile } = globalStore
     //      ：有消息 → 显示 header 下边框，空 → 透明无缝
@@ -55,14 +57,17 @@ const Layout = forwardRef<HTMLDivElement, LayoutProps>(
             onToggle={toggleSidebar}
             onClose={closeSidebar}
             navChildren={<ConversationList />}
+            expandLabel={t('sidebar.expand')}
+            collapseLabel={t('sidebar.collapse')}
+            closeLabel={t('sidebar.close_menu')}
             footer={
               <button
                 onClick={handleLogout}
                 className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors"
-                title="退出登录"
+                title={t('layout.logout')}
               >
                 <LogOut className="h-4 w-4 shrink-0" />
-                <span>退出登录</span>
+                <span>{t('layout.logout')}</span>
               </button>
             }
           />
@@ -81,7 +86,7 @@ const Layout = forwardRef<HTMLDivElement, LayoutProps>(
                 <button
                   onClick={toggleSidebar}
                   className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
-                  title="展开侧栏"
+                  title={t('layout.expand_sidebar')}
                 >
                   <SidebarToggleIcon className="h-[1.125rem] w-[1.125rem]" />
                 </button>
@@ -89,7 +94,7 @@ const Layout = forwardRef<HTMLDivElement, LayoutProps>(
               <button
                 onClick={() => conversationStore.newConversation()}
                 className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
-                title="新建对话"
+                title={t('layout.new_conversation')}
               >
                 <Plus className="h-5 w-5" />
               </button>
