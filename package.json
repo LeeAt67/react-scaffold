@@ -9,6 +9,11 @@
     "dev": "npm run start -w apps/web",
     "dev:server": "npm run dev -w apps/server",
     "build": "npm run build -w apps/web",
-    "typecheck": "npm run typecheck -w apps/web"
+    "typecheck": "npm run typecheck -w apps/web",
+    "i18n:audit": "node scripts/scan-hardcoded-chinese.mjs",
+    "i18n:audit:strict": "node scripts/scan-hardcoded-chinese.mjs --strict"
+  },
+  "devDependencies": {
+    "glob": "^13.0.6"
   }
 }
