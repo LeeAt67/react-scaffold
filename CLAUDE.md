@@ -1,5 +1,7 @@
 # YES — Claude Code 项目指引
+
 ## 测试用的账号密码
+
 账号：11
 密码：11
 
@@ -10,6 +12,7 @@
 优先级：AGENTS.md → 源文件。
 
 AGENTS.md 位置规律：
+
 ```
 apps/server/src/auth/AGENTS.md
 apps/server/src/chat/AGENTS.md
@@ -20,6 +23,31 @@ packages/ui/src/AGENTS.md
 ```
 
 **修改模块逻辑后，若该模块存在 AGENTS.md，必须同步更新文档。**
+
+---
+
+## 架构图库 — arch/
+
+处理跨模块设计、新人上手、架构评审时，**先查阅 `arch/README.md` 获取图库索引**，再按需读具体架构图。
+
+优先级：`arch/README.md`（索引） → 具体架构图 → 模块 AGENTS.md → 源文件。
+
+**修改了架构图覆盖范围内的代码 → 必须同步检查对应架构图是否需要更新。**
+
+| 文件                                   | 覆盖范围                |
+| -------------------------------------- | ----------------------- |
+| `arch/01-项目全景/整体架构.md`         | Monorepo 全景           |
+| `arch/02-前端/路由与组件树.md`         | 前端路由 + 组件树       |
+| `arch/02-前端/状态管理与数据流.md`     | Store 依赖链 + 数据流向 |
+| `arch/02-前端/Chat/README.md`          | Chat 页面组件架构       |
+| `arch/03-后端/Auth/README.md`          | 鉴权模块                |
+| `arch/03-后端/Chat/README.md`          | 聊天模块 + SSE          |
+| `arch/03-后端/ChatHistory/README.md`   | 消息历史模块            |
+| `arch/03-后端/Prisma/README.md`        | 数据访问层              |
+| `arch/04-聊天系统/SSE数据流/README.md` | SSE 端到端时序          |
+| `arch/04-聊天系统/Store协作/README.md` | Store 协作 + 消息状态机 |
+| `arch/05-数据层/数据库ER图.md`         | 数据模型 ER 图          |
+| `arch/06-基础设施/部署架构.md`         | Docker 部署拓扑         |
 
 ---
 
@@ -48,16 +76,16 @@ demo/
 └── rspack.config.mjs
 ```
 
-| 层级 | 路径 |
-|------|------|
-| 前端应用 | `src/` — 路由、页面、store、service |
-| 通用工具 | `packages/shared/src/` — `@yes/shared`（cn、logger、tokens） |
-| 通用组件 | `packages/ui/src/` — `@yes/ui`（Button、Sidebar 等） |
+| 层级     | 路径                                                                          |
+| -------- | ----------------------------------------------------------------------------- |
+| 前端应用 | `src/` — 路由、页面、store、service                                           |
+| 通用工具 | `packages/shared/src/` — `@yes/shared`（cn、logger、tokens）                  |
+| 通用组件 | `packages/ui/src/` — `@yes/ui`（Button、Sidebar 等）                          |
 | 状态管理 | `src/controller/stores/`（global、conversation、claw、share、storage、voice） |
-| 副作用 | `src/controller/effects/` |
-| 服务层 | `src/service/`（用 Zod 做运行时类型校验） |
-| 页面 | `src/pages/`（`/` → Home，`/claw` → Claw，`/components` → 组件预览） |
-| 路由 | `src/route/index.tsx`，HashRouter |
+| 副作用   | `src/controller/effects/`                                                     |
+| 服务层   | `src/service/`（用 Zod 做运行时类型校验）                                     |
+| 页面     | `src/pages/`（`/` → Home，`/claw` → Claw，`/components` → 组件预览）          |
+| 路由     | `src/route/index.tsx`，HashRouter                                             |
 
 ### 导入规范
 
@@ -159,15 +187,15 @@ SVG 组件只接受 `className`，不接受 `classNames`。颜色用 `text-*` �
 
 ### 核心准则
 
-| 原则 | 说明 |
-|------|------|
-| **第一性原理** | 将问题拆解到最本质的基本事实，从零推理，而非依赖类比或既有方案 |
-| **Unix 哲学** | 做好一件事、可组合、小模块、文本流作为通用接口 |
-| **DRY（Don't Repeat Yourself）** | 相同逻辑不写第二遍，抽取为共享函数/Hook/组件 |
-| **单一职责** | 一个模块/类/函数只做一件事，职责边界清晰 |
-| **开闭原则** | 对扩展开放，对修改关闭——新增功能优先通过扩展而非修改现有代码 |
-| **依赖倒置** | 依赖抽象（接口/类型）而非具体实现，便于替换和测试 |
-| **组合优于继承** | 优先用组合（composition）复用逻辑，避免深层继承链 |
+| 原则                             | 说明                                                           |
+| -------------------------------- | -------------------------------------------------------------- |
+| **第一性原理**                   | 将问题拆解到最本质的基本事实，从零推理，而非依赖类比或既有方案 |
+| **Unix 哲学**                    | 做好一件事、可组合、小模块、文本流作为通用接口                 |
+| **DRY（Don't Repeat Yourself）** | 相同逻辑不写第二遍，抽取为共享函数/Hook/组件                   |
+| **单一职责**                     | 一个模块/类/函数只做一件事，职责边界清晰                       |
+| **开闭原则**                     | 对扩展开放，对修改关闭——新增功能优先通过扩展而非修改现有代码   |
+| **依赖倒置**                     | 依赖抽象（接口/类型）而非具体实现，便于替换和测试              |
+| **组合优于继承**                 | 优先用组合（composition）复用逻辑，避免深层继承链              |
 
 ### 实践要点
 
@@ -276,7 +304,6 @@ npm run dev:server    # 后端服务（watch 模式，端口 3001）
 npm run build         # 前端生产构建
 npm run typecheck     # TypeScript 类型检查
 ```
-
 
 ## 组件开发流程
 
