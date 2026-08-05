@@ -1,4 +1,13 @@
 # 1. 对暂存区文件跑 eslint --fix + prettier（lint-staged）
 # 2. 全量 TypeScript 类型检查
 # 3. i18n 审计（检测硬编码中文 / 跨 locale 缺失）
-lint-staged && npm run typecheck && npm run i18n:audit:strict
+lint-staged || exit 1
+
+npm run typecheck || exit 1
+
+# 仅当提交包含生产代码变更时才运行 i18n 严格审计（跳过 docs/ 等非生产目录）
+if git diff --cached --name-only | grep -E '^(apps/web/src|packages/)' >/dev/null 2>&1; then
+	npm run i18n:audit:strict || exit 1
+else
+	echo "[husky] Skipping i18n audit for non-production changes (e.g., docs)"
+fi
