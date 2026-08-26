@@ -8,20 +8,20 @@
     "build": "tsc"
   },
   "dependencies": {
-    "@libsql/client": "^0.17.4",
     "@nestjs/common": "^11.1.28",
     "@nestjs/core": "^11.1.28",
     "@nestjs/jwt": "^11.0.2",
     "@nestjs/passport": "^11.0.5",
     "@nestjs/platform-express": "^11.1.28",
-    "@prisma/adapter-libsql": "^7.8.0",
+    "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.8.0",
     "@types/reflect-metadata": "^0.0.5",
     "bcryptjs": "^3.0.3",
     "livekit-server-sdk": "^2.17.0",
     "passport": "^0.7.0",
-    "prisma": "^7.8.0",
     "passport-jwt": "^4.0.1",
+    "pg": "^8.23.0",
+    "prisma": "^7.8.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "zod": "^4.4.3"

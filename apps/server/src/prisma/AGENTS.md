@@ -7,28 +7,27 @@
 
 ## 概览
 
-Prisma v7 + SQLite (libSQL 适配器) 的 NestJS 封装。`@Global()` 模块，任何 Service 通过 DI 注入 `PrismaService` 即可访问数据库。
+Prisma + PostgreSQL 的 NestJS 封装。`@Global()` 模块，任何 Service 通过 DI 注入 `PrismaService` 即可访问数据库。
 
 ## 核心决策
 
-### 为什么用 SQLite 而不是 PostgreSQL？
+### 为什么用 PostgreSQL？
 
-开发期零配置。`schema.prisma` 中模型定义与 PG 兼容，后续换 PG 只需：
-1. `prisma.config.ts` 改 `DATABASE_URL`
-2. 换适配器 (`PrismaPg` 替代 `PrismaLibSql`)
-3. 重新 `migrate`
+PostgreSQL 是功能最丰富的关系型数据库，支持 JSON、全文搜索、窗口函数等高级特性，适合生产环境部署。
 
 ### 为什么 PrismaService 要 `extend PrismaClient`？
 
 直接继承可以 `this.user.findUnique()` 而不是 `this.prisma.user.findUnique()`。同时实现 `OnModuleInit`/`OnModuleDestroy` 确保应用启停时自动连接/断开。
 
-### Prisma v7 的适配器模式
+### Prisma 连接方式
 
-Prisma v7 不再在 schema 中配置连接字符串，改为运行时通过 `adapter` 参数注入：
+Prisma v7 通过 `@prisma/adapter-pg` 适配器连接 PostgreSQL：
 
 ```typescript
 new PrismaClient({
-  adapter: new PrismaLibSql({ url: process.env.DATABASE_URL! })
+  adapter: new PrismaPg({
+    connectionString: process.env.DATABASE_URL!,
+  }),
 })
 ```
 
@@ -36,10 +35,10 @@ new PrismaClient({
 
 ## 文件职责
 
-| 文件 | 职责 |
-|------|------|
-| `prisma.module.ts` | `@Global()` 导出 `PrismaService` |
-| `prisma.service.ts` | 继承 `PrismaClient`，配置 libSQL 适配器，启停钩子 |
+| 文件                | 职责                             |
+| ------------------- | -------------------------------- |
+| `prisma.module.ts`  | `@Global()` 导出 `PrismaService` |
+| `prisma.service.ts` | 继承 `PrismaClient`，启停钩子    |
 
 ## 数据模型
 

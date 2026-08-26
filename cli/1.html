@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    function getWeather() {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve({temp: '25℃', conditions: '晴天'})
+        }, 2000)
+      })
+    }
+
+    function getTweets() {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve({tweets: ['tweet1', 'tweet2', 'tweet3']})
+        }, 500)
+      })
+    }
+
+    async function main() {
+      await Promise.all([getWeather(), getTweets()]).then(([weatherData, tweetsData]) => {
+        console.log(weatherData, tweetsData)
+      })
+    }
+    main()
+  </script>
+</body>
+</html>

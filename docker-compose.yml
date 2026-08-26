@@ -1,10 +1,22 @@
 services:
+  postgres:
+    image: postgres:16
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: react_scaffold
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
   web:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
     ports:
-      - "8000:80"
+      - '8000:80'
     depends_on:
       - server
 
@@ -13,14 +25,19 @@ services:
       context: .
       dockerfile: apps/server/Dockerfile
     ports:
-      - "3001:3001"
-      - "8081:3001"
+      - '3001:3001'
+      - '8081:3001'
     env_file:
       - ./apps/server/.env
     environment:
       - PORT=3001
+      # Docker 内通过服务名访问 postgres
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/react_scaffold
       # Docker 内 livekit 通过服务名访问；浏览器仍在宿主机用 localhost:7880
       - LIVEKIT_WS_URL=ws://localhost:7880
+    depends_on:
+      postgres:
+        condition: service_started
     volumes:
       - server_data:/app/data
 
@@ -29,7 +46,7 @@ services:
     build:
       context: ./sandbox
     ports:
-      - "3002:3002"
+      - '3002:3002'
     volumes:
       - sandbox_data:/workspace
     restart: unless-stopped
@@ -39,14 +56,15 @@ services:
   livekit:
     image: livekit/livekit-server:latest
     ports:
-      - "7880:7880" # WebSocket 信令
-      - "7881:7881" # gRPC
-      - "7882:7882" # HTTP
+      - '7880:7880' # WebSocket 信令
+      - '7881:7881' # gRPC
+      - '7882:7882' # HTTP
     volumes:
       - ./livekit.yaml:/etc/livekit.yaml
     command: --config /etc/livekit.yaml --node-ip=127.0.0.1
     restart: unless-stopped
 
 volumes:
+  postgres_data:
   sandbox_data:
   server_data:

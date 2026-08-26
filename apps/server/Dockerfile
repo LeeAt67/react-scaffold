@@ -26,7 +26,7 @@ FROM node:22-alpine AS prod-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/server/package.json apps/server/
-RUN npm ci --workspace=apps/server --omit=dev --include-workspace-root
+RUN npm ci --workspace=apps/server --omit=dev --include-workspace-root --ignore-scripts
 
 # ---- 运行阶段 ----#
 FROM node:22-alpine
