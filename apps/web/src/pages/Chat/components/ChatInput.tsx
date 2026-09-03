@@ -31,9 +31,6 @@ export interface ChatInputProps {
   model?: string
   models?: readonly string[]
   onModelSelect?: (model: string) => void
-  // 语音
-  onVoiceToggle?: () => void
-  recording?: boolean
   // 附件
   /** 附件上传 */
   onAttach?: () => void
@@ -47,14 +44,12 @@ const ChatInput: React.FC<ChatInputProps> = ({
   value,
   onValueChange,
   onSend,
-  placeholder,// 由父组件传入已翻译文案
+  placeholder, // 由父组件传入已翻译文案
   loading = false,
   maxLength = 4000,
   model = 'deepseek-chat',
   models = [],
   onModelSelect = () => {},
-  onVoiceToggle = () => {},
-  recording = false,
   onAttach = () => {},
   onSettings = () => {},
   onStop,
@@ -78,13 +73,6 @@ const ChatInput: React.FC<ChatInputProps> = ({
   /** 附件上传 — 委托给父组件 */
   const handleAttach = () => {
     onAttach()
-  }
-
-  /** 语音切换 */
-  const handleVoiceToggle = () => {
-    // TODO: 接入语音 SDK（Web Speech API / LiveKit），启动/停止录音
-    logger.debug('语音切换，当前状态:', recording)
-    onVoiceToggle()
   }
 
   /** 设置 */
@@ -117,8 +105,6 @@ const ChatInput: React.FC<ChatInputProps> = ({
         model={model}
         models={models}
         onModelSelect={onModelSelect}
-        recording={recording}
-        onVoiceToggle={onVoiceToggle}
         canSend={canSend}
         loading={loading}
         onSend={onSend}

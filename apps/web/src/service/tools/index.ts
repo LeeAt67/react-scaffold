@@ -4,7 +4,6 @@
 
 export { toolRegistry } from './registry'
 export { TOOL_CONFIGS, getToolConfig } from './configs'
-export { registerBuiltinTools } from './builtin'
 export type {
   ToolDefinition,
   ToolCallContext,

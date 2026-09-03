@@ -8,7 +8,6 @@ import { createLogger } from '@yes/shared'
 const logger = createLogger('route')
 
 // 页面组件
-import ClawPage from '@/pages/Claw'
 import HomePage from '@/pages/Home'
 import LoginPage from '@/pages/Login'
 import RegisterPage from '@/pages/Register'
@@ -26,7 +25,6 @@ const routes: RouteObject[] = [
         element: <Layout />,
         children: [
           { index: true, element: <HomePage /> },
-          { path: 'claw', element: <ClawPage /> },
           { path: 'components', element: <ComponentPreviewPage /> },
         ],
       },

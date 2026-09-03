@@ -1,6 +1,6 @@
 import { forwardRef, useCallback, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Home, MessageSquare, Puzzle } from 'lucide-react'
+import { Home, Puzzle } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { cn } from '@yes/shared'
 
@@ -31,7 +31,6 @@ export interface SidebarNavProps {
 /** 默认导航项 */
 const defaultItems: NavItem[] = [
   { to: '/', label: 'Chat', icon: Home },
-  { to: '/claw', label: 'Claw', icon: MessageSquare },
   { to: '/components', label: '预览', icon: Puzzle },
 ]
 
@@ -42,7 +41,10 @@ const defaultItems: NavItem[] = [
  * 自动根据当前路由高亮激活项。
  */
 const SidebarNav = forwardRef<HTMLElement, SidebarNavProps>(
-  ({ items = defaultItems, collapsed = false, onNavClick, children, className, classNames }, ref) => {
+  (
+    { items = defaultItems, collapsed = false, onNavClick, children, className, classNames },
+    ref,
+  ) => {
     const location = useLocation()
 
     /** 点击链接后触发回调 */
@@ -51,7 +53,10 @@ const SidebarNav = forwardRef<HTMLElement, SidebarNavProps>(
     }, [onNavClick])
 
     return (
-      <nav ref={ref} className={cn('flex-1 overflow-y-auto p-2 space-y-0.5', classNames?.root, className)}>
+      <nav
+        ref={ref}
+        className={cn('flex-1 overflow-y-auto p-2 space-y-0.5', classNames?.root, className)}
+      >
         {items.map(({ to, label, icon: Icon }) => {
           const isActive = location.pathname === to
           return (
@@ -74,9 +79,7 @@ const SidebarNav = forwardRef<HTMLElement, SidebarNavProps>(
             </Link>
           )
         })}
-        {!collapsed && children && (
-          <div className="mt-1">{children}</div>
-        )}
+        {!collapsed && children && <div className="mt-1">{children}</div>}
       </nav>
     )
   },

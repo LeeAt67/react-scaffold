@@ -3,23 +3,19 @@ import { AudioLines, Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { IconButton } from '@yes/ui'
 import { SendButton } from './SendButton'
-import { VoiceButton } from './VoiceButton'
 import { AttachButton } from './AttachButton'
 import { ModelSelector } from './ModelSelector'
 
 /**
  * InputToolbar — 底部工具栏。
  *
- * 组装 AttachButton + ModelSelector + VoiceButton + SendButton。
+ * 组装 AttachButton + ModelSelector + SendButton。
  */
 export interface InputToolbarProps {
   // 模型选择
   model: string
   models: readonly string[]
   onModelSelect: (model: string) => void
-  // 语音
-  recording: boolean
-  onVoiceToggle: () => void
   // 发送
   canSend: boolean
   loading: boolean
@@ -36,8 +32,6 @@ const InputToolbar: React.FC<InputToolbarProps> = ({
   model,
   models,
   onModelSelect,
-  recording,
-  onVoiceToggle,
   canSend,
   loading,
   onSend,
@@ -62,7 +56,6 @@ const InputToolbar: React.FC<InputToolbarProps> = ({
         <IconButton label={t('voice.audio_available')} onClick={() => {}}>
           <AudioLines className="h-4 w-4" />
         </IconButton>
-        <VoiceButton recording={recording} onToggle={onVoiceToggle} />
         <SendButton canSend={canSend} loading={loading} onSend={onSend} onStop={onStop} />
       </div>
     </div>

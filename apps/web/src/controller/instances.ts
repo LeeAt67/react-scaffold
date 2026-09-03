@@ -8,7 +8,6 @@
 
 import GlobalStore from './stores/global'
 import ConversationStore from './stores/conversation'
-import ClawStore from './stores/claw'
 import ShareStore from './stores/share'
 import StorageStore from './stores/storage'
 import VoiceStore from './stores/voice'
@@ -34,9 +33,6 @@ export const toolStore = new ToolStore()
 
 /** 媒体上传状态管理实例（       MediaUploader） */
 export const mediaStore = new MediaStore()
-
-/** Claw 独立状态管理实例 */
-export const clawStore = new ClawStore()
 
 /** 分享状态管理实例 */
 export const shareStore = new ShareStore()
