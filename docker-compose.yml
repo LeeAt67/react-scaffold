@@ -39,17 +39,6 @@ services:
     volumes:
       - server_data:/app/data
 
-  # 本地代码执行沙箱
-  sandbox:
-    build:
-      context: ./sandbox
-    ports:
-      - '3002:3002'
-    volumes:
-      - sandbox_data:/workspace
-    restart: unless-stopped
-
 volumes:
   postgres_data:
-  sandbox_data:
   server_data:

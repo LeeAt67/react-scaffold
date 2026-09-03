@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { AudioLines, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { IconButton } from '@yes/ui'
 import { SendButton } from './SendButton'
@@ -51,11 +51,8 @@ const InputToolbar: React.FC<InputToolbarProps> = ({
         <ModelSelector value={model} options={models} onSelect={onModelSelect} />
       </div>
 
-      {/* 右侧：音频 + 语音 + 发送 */}
+      {/* 右侧：发送 */}
       <div className="flex items-center gap-1">
-        <IconButton label={t('voice.audio_available')} onClick={() => {}}>
-          <AudioLines className="h-4 w-4" />
-        </IconButton>
         <SendButton canSend={canSend} loading={loading} onSend={onSend} onStop={onStop} />
       </div>
     </div>

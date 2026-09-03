@@ -14,10 +14,15 @@
 - **遗留风险**：`cli/.env` 可能包含 `DEEPSEEK_API_KEY`，已随目录一并删除。
 - **处理方式**：`Remove-Item -Recurse` 整目录删除。
 
-### 2. 冗余 — `sandbox/` 目录（整目录删除）
+### 2. 冗余 — sandbox 代码执行沙箱（整功能删除）
 
-- **判定依据**：独立沙箱实验（`Dockerfile` + `package.json` + `server.js`），不属于 monorepo workspaces，仓库内无引用。
-- **处理方式**：`Remove-Item -Recurse` 整目录删除。
+- **判定依据**：独立沙箱实验 + 无前端调用的 `/api/sandbox` 接口，依赖外部 sandbox 服务。
+- **删除目录/文件**：
+  - `sandbox/`（顶层：Dockerfile + package.json + server.js）
+  - `apps/server/src/sandbox/`（SandboxModule + SandboxController）
+- **清理引用**：
+  - `apps/server/src/app.module.ts` — 移除 `SandboxModule`
+  - `docker-compose.yml` — 移除 sandbox 服务与 `sandbox_data` 卷
 
 ### 3. 功能未完备 — Claw 占位功能
 
@@ -48,7 +53,9 @@
 - **删除文件**：`apps/web/src/pages/Chat/components/VoiceButton.tsx`
 - **清理引用**：
   - `apps/web/src/pages/Chat/components/ChatInput.tsx` — 移除 `onVoiceToggle` / `recording` 与 `handleVoiceToggle`
-  - `apps/web/src/pages/Chat/components/InputToolbar.tsx` — 移除 `VoiceButton`、录音 props 及相关注释
+  - `apps/web/src/pages/Chat/components/InputToolbar.tsx` — 移除 `VoiceButton`、录音 props、「音频可用」占位按钮与 `AudioLines`
+  - `apps/web/src/lang/en_US/voice.json`、`apps/web/src/lang/zh_CN/voice.json` — 删除（voice 命名空间整体失效）
+  - `apps/web/src/lang/en_US/index.ts`、`apps/web/src/lang/zh_CN/index.ts` — 移除 voice 导入与合并
 
 ### 6. 语音/视频通话 — LiveKit 功能（整功能删除）
 

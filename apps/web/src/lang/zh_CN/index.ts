@@ -3,7 +3,6 @@ import auth from './auth.json'
 import chat from './chat.json'
 import login from './login.json'
 import register from './register.json'
-import voice from './voice.json'
 import file from './file.json'
 import layout from './layout.json'
 import settings from './settings.json'
@@ -15,7 +14,6 @@ const ZH_CN = {
   ...chat,
   ...login,
   ...register,
-  ...voice,
   ...file,
   ...layout,
   ...settings,
