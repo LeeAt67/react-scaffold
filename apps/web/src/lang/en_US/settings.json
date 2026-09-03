@@ -1,7 +1,6 @@
 {
   "tool_renderer.params": "Parameters",
   "tool_renderer.result": "Result",
-  "call.voice_call": "Voice call",
   "language.switch": "Switch language",
   "language.zh-CN": "中文",
   "language.en-US": "English"

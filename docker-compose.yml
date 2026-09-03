@@ -33,8 +33,6 @@ services:
       - PORT=3001
       # Docker 内通过服务名访问 postgres
       - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/react_scaffold
-      # Docker 内 livekit 通过服务名访问；浏览器仍在宿主机用 localhost:7880
-      - LIVEKIT_WS_URL=ws://localhost:7880
     depends_on:
       postgres:
         condition: service_started
@@ -49,19 +47,6 @@ services:
       - '3002:3002'
     volumes:
       - sandbox_data:/workspace
-    restart: unless-stopped
-
-  # LiveKit WebRTC SFU 服务器 — 语音/视频通话信令与媒体转发
-  # 注意：需要先 docker compose up livekit -d 启动，否则报 127.0.0.1:7880 拒绝连接
-  livekit:
-    image: livekit/livekit-server:latest
-    ports:
-      - '7880:7880' # WebSocket 信令
-      - '7881:7881' # gRPC
-      - '7882:7882' # HTTP
-    volumes:
-      - ./livekit.yaml:/etc/livekit.yaml
-    command: --config /etc/livekit.yaml --node-ip=127.0.0.1
     restart: unless-stopped
 
 volumes:

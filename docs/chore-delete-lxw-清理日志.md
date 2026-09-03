@@ -2,7 +2,7 @@
 
 - 分支：`chore-delete-lxw`（自 `main` 创建）
 - 日期：2026-09-03
-- 范围：`cli/` 实验目录、`sandbox/` 目录、Claw 占位功能、`web_search` 占位 handler、ChatInput 语音 SDK 占位
+- 范围：`cli/` 实验目录、`sandbox/` 目录、Claw 占位功能、`web_search` 占位 handler、ChatInput 语音 SDK 占位、LiveKit 语音/视频通话功能
 
 ---
 
@@ -50,6 +50,26 @@
   - `apps/web/src/pages/Chat/components/ChatInput.tsx` — 移除 `onVoiceToggle` / `recording` 与 `handleVoiceToggle`
   - `apps/web/src/pages/Chat/components/InputToolbar.tsx` — 移除 `VoiceButton`、录音 props 及相关注释
 
+### 6. 语音/视频通话 — LiveKit 功能（整功能删除）
+
+- **判定依据**：经用户确认整体下掉；依赖外部 LiveKit Server（`docker-compose` livekit 服务 + 根 `livekit.yaml` + 环境变量 `LIVEKIT_*`）。
+- **删除目录/文件**：
+  - `apps/server/src/livekit/`（module / service / controller / tts）
+  - `apps/web/src/pages/Call/`（通话页及 AudioWaveform / CallControls / CallStatusBar / TranscriptionPanel / VideoGrid）
+  - `apps/web/src/service/livekit.ts`
+  - `apps/web/src/controller/stores/livekit.ts`
+  - `apps/web/src/components/PhoneCallButton.tsx`
+  - `livekit.yaml`（根目录）
+- **清理引用**：
+  - `apps/server/src/app.module.ts` — 移除 `LiveKitModule`
+  - `apps/web/src/controller/instances.ts` — 移除 `LiveKitStore` / `livekitStore`
+  - `apps/web/src/route/index.tsx` — 移除 `/call` 路由与 `CallPage`
+  - `apps/web/src/components/Layout.tsx` — 移除 Header 电话按钮
+  - `apps/web/src/lang/en_US/settings.json`、`apps/web/src/lang/zh_CN/settings.json` — 移除 `call.voice_call`
+  - `docker-compose.yml` — 移除 livekit 服务与 `LIVEKIT_WS_URL`
+  - `apps/server/package.json` — 移除 `livekit-server-sdk`
+  - `apps/web/package.json` — 移除 `@livekit/components-react`、`livekit-client`
+
 ---
 
 ## 二、保留项（未删除及原因）
@@ -65,4 +85,5 @@
 ## 三、验证
 
 - `npm run typecheck -w apps/web`：通过，无类型错误。
-- 引用检查：`apps/`、`packages/` 中无 `clawStore` / `ClawStore` / `ClawPage` / `registerBuiltinTools` / `VoiceButton` 残留引用。
+- `npx tsc --noEmit -p apps/server`：通过，无类型错误。
+- 引用检查：无 `clawStore` / `ClawStore` / `ClawPage` / `registerBuiltinTools` / `VoiceButton` / `livekit` / `CallPage` / `PhoneCallButton` / `voice_call` 残留引用。
